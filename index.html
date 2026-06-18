@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My JavaScript Game</title>
+
+<style>
+body{
+    background:#111;
+    color:white;
+    text-align:center;
+    font-family:Arial;
+}
+
+button{
+    padding:15px 40px;
+    margin:10px;
+    font-size:18px;
+    border-radius:10px;
+}
+
+#menu, #gameScreen{
+    margin-top:80px;
+}
+
+#game{
+    width:400px;
+    height:500px;
+    background:#222;
+    margin:auto;
+    position:relative;
+    overflow:hidden;
+}
+
+#player{
+    width:50px;
+    height:50px;
+    background:cyan;
+    position:absolute;
+    bottom:20px;
+    left:175px;
+}
+
+.enemy{
+    width:50px;
+    height:50px;
+    background:red;
+    position:absolute;
+}
+</style>
+
+</head>
+
+<body>
+
+
+<div id="menu">
+
+<h1>🎮 DODGE GAME</h1>
+
+<button onclick="newGame()">New Game</button>
+<br>
+
+<button onclick="continueGame()">Continue</button>
+<br>
+
+<button onclick="pengaturan()">⚙ Pengaturan</button>
+
+</div>
+
+
+
+<div id="gameScreen" style="display:none">
+
+<h2>Skor: <span id="score">0</span></h2>
+
+<div id="game">
+<div id="player"></div>
+</div>
+
+<button onclick="kiri()">⬅️</button>
+<button onclick="kanan()">➡️</button>
+
+</div>
+
+
+
+<script>
+
+
+let score = 0;
+let x = 175;
+
+
+function newGame(){
+
+score = 0;
+localStorage.setItem("score",score);
+
+mulaiGame();
+
+}
+
+
+function continueGame(){
+
+score = Number(localStorage.getItem("score")) || 0;
+
+mulaiGame();
+
+}
+
+
+function mulaiGame(){
+
+document.getElementById("menu").style.display="none";
+document.getElementById("gameScreen").style.display="block";
+
+document.getElementById("score").innerHTML=score;
+
+}
+
+
+
+function pengaturan(){
+
+alert("Pengaturan belum tersedia");
+
+}
+
+
+
+function kiri(){
+
+if(x>0){
+
+x-=30;
+player.style.left=x+"px";
+
+}
+
+}
+
+
+
+function kanan(){
+
+if(x<350){
+
+x+=30;
+player.style.left=x+"px";
+
+}
+
+}
+
+
+
+setInterval(()=>{
+
+
+if(document.getElementById("gameScreen").style.display=="block"){
+
+
+let enemy=document.createElement("div");
+
+enemy.className="enemy";
+
+let posisi=Math.random()*350;
+
+enemy.style.left=posisi+"px";
+
+game.appendChild(enemy);
+
+
+let y=0;
+
+
+let jatuh=setInterval(()=>{
+
+
+y+=5;
+
+enemy.style.top=y+"px";
+
+
+if(y>450){
+
+enemy.remove();
+
+clearInterval(jatuh);
+
+score++;
+
+localStorage.setItem("score",score);
+
+document.getElementById("score").innerHTML=score;
+
+}
+
+
+
+if(
+
+posisi < x+50 &&
+posisi+50 > x &&
+y>430
+
+){
+
+alert("Game Over Skor: "+score);
+
+location.reload();
+
+}
+
+
+},30);
+
+
+}
+
+
+},1000);
+
+
+</script>
+
+</body>
+  </html>
